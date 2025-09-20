@@ -1,25 +1,23 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { createContext, useState } from "react";
+import UseContextSample from "./components1/UseContextSample";
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+const Context = createContext();
+
+export {Context}
+function App(){
+  console.log(React)
+  const [count,setCount]=useState(0);
+  const [username,setUsername]=useState("username");
+  return(
+    <Context.Provider value={{
+      count:count,
+      setCount:setCount,
+      username,
+      setUsername}} >
+      <UseContextSample/>
+    </Context.Provider>
+  )
 }
 
 export default App;
