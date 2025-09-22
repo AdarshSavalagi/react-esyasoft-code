@@ -1,23 +1,32 @@
 import React from "react";
 import { createContext, useState } from "react";
-import UseContextSample from "./components1/UseContextSample";
 
-const Context = createContext();
+import UseReducerComponen from "./components/UseReducerComponen";
+import CustomHookComponent from "./components/CustomHookComponent";
+import UseContextComponent from "./components1/UseContextComponent";
+import UseReducerComponent from "./components1/UseReducerComponent";
+import CallAnApiComponent from "./components1/CallAnApiComponent";
 
-export {Context}
-function App(){
-  console.log(React)
-  const [count,setCount]=useState(0);
-  const [username,setUsername]=useState("username");
-  return(
+const Context = createContext(null);
+
+export {Context};
+
+function App() {
+
+  const [theme, setTheme]=useState('light');
+  const [count, setCount] = useState(0)
+
+
+  return (
     <Context.Provider value={{
-      count:count,
-      setCount:setCount,
-      username,
-      setUsername}} >
-      <UseContextSample/>
+      theme:theme,
+      setTheme:setTheme,
+      count: count,
+       setCount:setCount,
+    }}>
+     <CallAnApiComponent/>
     </Context.Provider>
-  )
+  );
 }
 
 export default App;
